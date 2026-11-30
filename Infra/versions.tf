@@ -15,11 +15,11 @@ terraform {
 }
 
 variable "github_repo" {
-  type        = string
+  type = string
 }
 
 variable "project_id" {
-  type        = string
+  type = string
 }
 
 variable "region" {
