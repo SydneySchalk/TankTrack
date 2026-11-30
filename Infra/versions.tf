@@ -14,21 +14,9 @@ terraform {
   }
 }
 
-variable "project_id" {
-  type        = string
-  default     = "project-da8a174e-5a7c-48ba-8ca"
-  description = "GCP Project ID"
-}
-
 variable "region" {
   type    = string
   default = "us-east1"
-}
-
-variable "github_repo" {
-  type        = string
-  default     = "SydneySchalk/TankTrack"
-  description = "GitHub repository in OWNER/REPO format /TankTrack)"
 }
 
 provider "google" {
