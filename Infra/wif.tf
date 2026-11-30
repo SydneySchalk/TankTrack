@@ -92,18 +92,20 @@ resource "google_service_account_iam_member" "wif_deploy_binding" {
 }
 
 
-#outputs for later use (githubactions)
-output "wif_provider_name" {
-  value       = google_iam_workload_identity_pool_provider.github_provider.name
-  description = "Workload Identity Provider for GitHub Actions"
+resource "google_artifact_registry_repository" "backend" {
+  location      = var.region
+  repository_id = "tanktrack-backend"
+  description   = "Docker images for TankTrack Express backend"
+  format        = "DOCKER"
 }
 
-output "terraform_sa_email" {
-  value       = google_service_account.terraform_admin.email
-  description = "Service Account email for /Infra workflow"
+resource "google_service_account" "cloudrun_runtime" {
+  account_id   = "sa-cloudrun-runtime"
+  display_name = "Cloud Run Runtime Service Account"
 }
 
-output "deploy_sa_email" {
-  value       = google_service_account.gh_deploy.email
-  description = "Service Account email for /Backend workflow"
+resource "google_service_account_iam_member" "terraform_act_as_runtime" {
+  service_account_id = google_service_account.cloudrun_runtime.name
+  role               = "roles/iam.serviceAccountUser"
+  member             = "serviceAccount:${google_service_account.terraform_admin.email}"
 }
